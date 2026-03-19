@@ -1,65 +1,28 @@
-import Image from "next/image";
-
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
-}
+"use client";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { pets } from "@/lib/store";
+export default function HomePage(){return(
+  <div className="min-h-screen bg-[#1A1510]">
+    <section className="relative min-h-[60vh] flex flex-col items-center justify-center px-4">
+      <div className="absolute inset-0"><div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[400px] h-[400px] rounded-full blur-[120px]" style={{backgroundColor:"rgba(245,158,11,0.05)"}}/></div>
+      <motion.div initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} className="relative z-10 text-center max-w-lg">
+        <motion.div className="text-6xl mb-6 inline-block" animate={{y:[0,-6,0]}} transition={{duration:3,repeat:Infinity}}>🐾</motion.div>
+        <h1 className="text-5xl sm:text-7xl font-black tracking-tight mb-4" style={{color:"#F59E0B"}}>PEP TALK PET</h1>
+        <p className="text-xl text-gray-400 mb-10">A friend who always listens. Always believes in you.</p>
+      </motion.div>
+    </section>
+    <section className="px-4 pb-20"><div className="max-w-3xl mx-auto">
+      <h2 className="text-xl font-black text-center mb-8" style={{color:"#F59E0B"}}>Choose Your Companion</h2>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {pets.map((p,i)=>(<motion.div key={p.id} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:i*0.08}}>
+          <Link href={`/chat?pet=${p.id}`} className="glass rounded-xl p-5 flex flex-col items-center gap-2 hover:border-[${p.color}30] transition-all text-center block">
+            <span className="text-4xl">{p.emoji}</span><p className="font-bold text-sm">{p.name}</p><p className="text-[10px] text-gray-500">{p.tagline}</p>
+            <div className="w-full h-0.5 rounded-full mt-1" style={{backgroundColor:`${p.color}30`}}/>
+          </Link>
+        </motion.div>))}
+      </div>
+    </div></section>
+    <footer className="border-t border-[#3C2D1E40] py-8 px-4 text-center"><p className="text-xs text-gray-500">A <a href="https://vilmureventures.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#F59E0B] transition-colors">Vilmure Ventures</a> App</p></footer>
+  </div>
+);}
